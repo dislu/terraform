@@ -1,0 +1,71 @@
+﻿[2025-10-24 16:28:40] [SUCCESS] === AUTOMATED ECS DEPLOYMENT STARTED ===
+[2025-10-24 16:28:40] [INFO] Script Parameters:
+[2025-10-24 16:28:40] [INFO]   SkipConfirmation: False
+[2025-10-24 16:28:41] [INFO]   DryRun: True
+[2025-10-24 16:28:41] [INFO]   LogLevel: INFO
+[2025-10-24 16:28:41] [INFO]   Log File: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251024_162840.log
+[2025-10-24 16:28:41] [INFO] 
+[2025-10-24 16:28:41] [INFO] Checking prerequisites...
+[2025-10-24 16:28:46] [SUCCESS] AWS CLI found: aws-cli/2.15.28 Python/3.11.8 Windows/10 exe/AMD64 prompt/off
+[2025-10-24 16:28:48] [SUCCESS] Docker found: Docker version 27.0.3, build 7d4bcd8
+[2025-10-24 16:28:50] [SUCCESS] Terraform found: Terraform v1.9.7
+[2025-10-24 16:28:57] [SUCCESS] AWS Identity - Account: 276025912804, User: arn:aws:sts::276025912804:assumed-role/LINEODSADMIN_2/arvind.singh@hp.com
+[2025-10-24 16:28:57] [INFO] === PHASE 1: DEPLOYING TERRAFORM INFRASTRUCTURE ===
+[2025-10-24 16:28:57] [INFO] Setting Terraform variables from configuration...
+[2025-10-24 16:28:57] [SUCCESS] Terraform variables file created: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\terraform.auto.tfvars
+[2025-10-24 16:28:57] [INFO] Executing: Terraform initialization
+[2025-10-24 16:28:57] [INFO] Command: terraform init 
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform init 
+[2025-10-24 16:28:57] [INFO] Executing: Terraform validation
+[2025-10-24 16:28:57] [INFO] Command: terraform validate 
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform validate 
+[2025-10-24 16:28:57] [INFO] Executing: Terraform planning
+[2025-10-24 16:28:57] [INFO] Command: terraform plan -out=terraform.tfplan
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform plan -out=terraform.tfplan
+[2025-10-24 16:28:57] [INFO] Executing: Terraform infrastructure deployment
+[2025-10-24 16:28:57] [INFO] Command: terraform apply terraform.tfplan
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform apply terraform.tfplan
+[2025-10-24 16:28:57] [SUCCESS] Infrastructure deployment completed successfully
+[2025-10-24 16:28:57] [INFO] === PHASE 2: MIGRATING CONTAINER IMAGE ===
+[2025-10-24 16:28:57] [INFO] Source Image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-24 16:28:57] [INFO] Target Image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would migrate image from 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest to 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-24 16:28:57] [INFO] === PHASE 3: DEPLOYING ECS SERVICE ===
+[2025-10-24 16:28:57] [INFO] Executing: Terraform service planning
+[2025-10-24 16:28:57] [INFO] Command: terraform plan -out=service.tfplan
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform plan -out=service.tfplan
+[2025-10-24 16:28:57] [INFO] Executing: ECS service deployment
+[2025-10-24 16:28:57] [INFO] Command: terraform apply service.tfplan
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would execute: terraform apply service.tfplan
+[2025-10-24 16:28:57] [SUCCESS] ECS service deployment completed successfully
+[2025-10-24 16:28:57] [INFO] === PHASE 4: VERIFYING DEPLOYMENT ===
+[2025-10-24 16:28:57] [WARN] [DRY RUN] Would verify deployment
+[2025-10-24 16:28:57] [INFO] === DEPLOYMENT SUMMARY ===
+[2025-10-24 16:28:57] [INFO] Deployment completed at: 10/24/2025 16:28:57
+[2025-10-24 16:28:57] [INFO] Log file: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251024_162840.log
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:57] [INFO] AWS Account: 276025912804
+[2025-10-24 16:28:57] [INFO] AWS Region: ap-southeast-1
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:57] [INFO] Infrastructure Created:
+[2025-10-24 16:28:57] [SUCCESS]   [OK] ECR Repository: line_ods_test_ecr_godzooky_pg_tf
+[2025-10-24 16:28:57] [SUCCESS]   [OK] ECS Cluster: line_ods_tf
+[2025-10-24 16:28:57] [SUCCESS]   [OK] ECS Service: line_ods_test_svc_godzooky_pg_tf
+[2025-10-24 16:28:57] [SUCCESS]   [OK] Network Load Balancer: line-ods-test-terraform-nlb
+[2025-10-24 16:28:57] [SUCCESS]   [OK] Target Group: Line-ODS-TEST-TG-terraform
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:57] [INFO] Container Image:
+[2025-10-24 16:28:57] [INFO]   Source: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-24 16:28:57] [INFO]   Target: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:57] [INFO] Next Steps:
+[2025-10-24 16:28:57] [INFO]   1. Monitor ECS service health in AWS Console
+[2025-10-24 16:28:57] [INFO]   2. Test application connectivity through load balancer
+[2025-10-24 16:28:57] [INFO]   3. Check CloudWatch logs for application output
+[2025-10-24 16:28:57] [INFO]   4. Configure monitoring and alerting as needed
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:57] [INFO] Useful Commands:
+[2025-10-24 16:28:57] [INFO]   aws ecs describe-services --cluster line_ods_tf --services line_ods_test_svc_godzooky_pg_tf --region ap-southeast-1
+[2025-10-24 16:28:57] [INFO]   aws logs describe-log-groups --log-group-name-prefix '/ecs/line_ods_test_task_godzooky_pg_tf' --region ap-southeast-1
+[2025-10-24 16:28:57] [INFO] 
+[2025-10-24 16:28:58] [SUCCESS] === AUTOMATED ECS DEPLOYMENT COMPLETED SUCCESSFULLY ===

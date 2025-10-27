@@ -1,0 +1,126 @@
+﻿[2025-10-27 14:53:21] [WARN] === INFRASTRUCTURE DESTRUCTION MODE ===
+[2025-10-27 14:53:21] [INFO] Script Parameters:
+[2025-10-27 14:53:21] [WARN]   Destroy: True
+[2025-10-27 14:53:21] [WARN]   ForceDestroy: False
+[2025-10-27 14:53:21] [INFO]   DryRun: False
+[2025-10-27 14:53:21] [INFO]   LogLevel: INFO
+[2025-10-27 14:53:21] [INFO]   Log File: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_145321.log
+[2025-10-27 14:53:21] [INFO] 
+[2025-10-27 14:53:21] [WARN] === INFRASTRUCTURE CLEANUP PROCESS STARTED ===
+[2025-10-27 14:53:21] [INFO] Checking prerequisites...
+[2025-10-27 14:53:24] [SUCCESS] AWS CLI found: aws-cli/2.15.28 Python/3.11.8 Windows/10 exe/AMD64 prompt/off
+[2025-10-27 14:53:25] [SUCCESS] Docker found: Docker version 27.0.3, build 7d4bcd8
+[2025-10-27 14:53:25] [SUCCESS] Terraform found: Terraform v1.9.7
+[2025-10-27 14:53:30] [SUCCESS] AWS Identity - Account: 276025912804, User: arn:aws:sts::276025912804:assumed-role/LINEODSADMIN_2/arvind.singh@hp.com
+[2025-10-27 14:53:30] [WARN] === CLEANING UP CONTAINER IMAGES ===
+[2025-10-27 14:53:30] [INFO] Removing local Docker images...
+[2025-10-27 14:53:30] [INFO] Checking if Docker image exists: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-27 14:53:30] [WARN] Error checking image: Error response from daemon: No such image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-27 14:53:30] [INFO] Checking if Docker image exists: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 14:53:30] [WARN] Error checking image: Error response from daemon: No such image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 14:53:31] [SUCCESS] Container image cleanup completed
+[2025-10-27 14:53:31] [WARN] === DESTROYING TERRAFORM INFRASTRUCTURE ===
+[2025-10-27 14:53:31] [INFO] Setting Terraform variables from configuration...
+[2025-10-27 14:53:31] [SUCCESS] Terraform variables file created: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\terraform.auto.tfvars
+[2025-10-27 14:53:48] [INFO] Attempting manual AWS resource cleanup in correct order...
+[2025-10-27 14:53:48] [WARN] === MANUAL AWS RESOURCE CLEANUP IN CORRECT ORDER ===
+[2025-10-27 14:53:48] [INFO] Step 1: Deleting ECS Service: line_ods_test_svc_godzooky_pg_tf
+[2025-10-27 14:53:52] [WARN] Failed to scale down ECS service, but continuing...
+[2025-10-27 14:53:52] [INFO] Step 2: Getting Load Balancer and Target Group information...
+[2025-10-27 14:53:55] [INFO] Found Load Balancer ARN: arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:loadbalancer/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506
+[2025-10-27 14:53:58] [INFO] Step 3: Removing Target Group from Load Balancer listeners...
+[2025-10-27 14:54:02] [SUCCESS] Deleted listener: arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/3dd1b1451e61f69d
+[2025-10-27 14:54:02] [INFO] Step 4: Deleting ECR images from repository: line_ods_test_ecr_godzooky_pg_tf
+[2025-10-27 14:54:08] [WARN] Failed to delete some ECR images, but continuing...
+[2025-10-27 14:54:08] [INFO] Step 5: Deleting ECR Repository: line_ods_test_ecr_godzooky_pg_tf
+[2025-10-27 14:54:12] [SUCCESS] ECR Repository deleted successfully
+[2025-10-27 14:54:12] [INFO] Step 6: Deleting Target Group: Line-ODS-TEST-TG-godzooky-tf
+[2025-10-27 14:54:19] [SUCCESS] Target Group deleted successfully
+[2025-10-27 14:54:19] [INFO] Step 7: Deleting Load Balancer: Line-ODS-TEST-godzookytf
+[2025-10-27 14:54:22] [SUCCESS] Load Balancer deleted successfully
+[2025-10-27 14:54:22] [INFO] Step 8: Deleting ECS Cluster: line_ods_tf
+[2025-10-27 14:55:26] [SUCCESS] ECS Cluster deleted successfully
+[2025-10-27 14:55:26] [SUCCESS] Manual AWS resource cleanup completed
+[2025-10-27 14:55:26] [SUCCESS] Manual AWS resource cleanup completed successfully
+[2025-10-27 14:55:26] [INFO] Running terraform destroy to clean up remaining resources and state...
+[2025-10-27 14:55:26] [INFO] Executing: Terraform state cleanup
+[2025-10-27 14:55:26] [INFO] Command: terraform destroy -auto-approve
+[2025-10-27 14:55:26] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe destroy -auto-approve
+[2025-10-27 14:55:50] [SUCCESS] Terraform state cleanup completed successfully
+[2025-10-27 14:55:50] [INFO] Terraform output: [0m[1mdata.external.lb_exists: Reading...[0m[0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mdata.aws_region.current: Reading...[0m[0m
+[0m[1mdata.aws_caller_identity.current: Reading...[0m[0m
+[0m[1maws_ecr_repository.line_ods_test_ecr_falcon: Refreshing state... [id=line_ods_test_ecr_godzooky_pg_tf][0m
+[0m[1maws_lb_target_group.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18][0m
+[0m[1mdata.aws_region.current: Read complete after 0s [id=ap-southeast-1][0m
+[0m[1mdata.aws_caller_identity.current: Read complete after 0s [id=276025912804][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 0s [id=ap-southeast-1][0m
+[0m[1mdata.external.lb_exists: Read complete after 6s [id=-][0m
+
+Changes to Outputs:
+  [31m-[0m[0m availability_zones           = [
+      [31m-[0m[0m "ap-southeast-1a",
+      [31m-[0m[0m "ap-southeast-1b",
+      [31m-[0m[0m "ap-southeast-1c",
+    ] [90m-> null[0m[0m
+  [31m-[0m[0m container_image_uri          = "276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest" [90m-> null[0m[0m
+  [31m-[0m[0m current_aws_account_id       = "276025912804" [90m-> null[0m[0m
+  [31m-[0m[0m current_aws_region           = "ap-southeast-1" [90m-> null[0m[0m
+  [31m-[0m[0m ecr_repository_name          = "line_ods_test_ecr_godzooky_pg_tf" [90m-> null[0m[0m
+  [31m-[0m[0m ecs_cluster_name             = "line_ods_tf" [90m-> null[0m[0m
+  [31m-[0m[0m ecs_service_desired_count    = 1 [90m-> null[0m[0m
+  [31m-[0m[0m ecs_service_launch_type      = "FARGATE" [90m-> null[0m[0m
+  [31m-[0m[0m ecs_service_name             = "line_ods_test_svc_godzooky_pg_tf" [90m-> null[0m[0m
+  [31m-[0m[0m ecs_service_platform_version = "1.4.0" [90m-> null[0m[0m
+  [31m-[0m[0m listener_port                = 80 [90m-> null[0m[0m
+  [31m-[0m[0m listener_protocol            = "TCP" [90m-> null[0m[0m
+  [31m-[0m[0m listener_rules               = {} [90m-> null[0m[0m
+  [31m-[0m[0m load_balancer_created        = true [90m-> null[0m[0m
+  [31m-[0m[0m target_group_attachments     = {} [90m-> null[0m[0m
+  [31m-[0m[0m target_group_name            = "Line-ODS-TEST-TG-godzooky-tf" [90m-> null[0m[0m
+  [31m-[0m[0m task_definition_family       = "line_ods_test_task_godzooky_pg_tf" [90m-> null[0m[0m
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+[0m[1m[32m
+Destroy complete! Resources: 0 destroyed.
+[0m
+[2025-10-27 14:55:50] [SUCCESS] Infrastructure destruction completed successfully
+[2025-10-27 14:55:50] [INFO] Cleaned up file: terraform.tfstate
+[2025-10-27 14:55:50] [INFO] Cleaned up file: terraform.tfstate.backup
+[2025-10-27 14:55:50] [INFO] Cleaned up file: terraform.auto.tfvars
+[2025-10-27 14:55:50] [INFO] Cleaned up file: destroy.tfplan
+[2025-10-27 14:55:50] [INFO] Cleaned up file: service.tfplan
+[2025-10-27 14:55:50] [INFO] Cleaned up file: terraform.tfplan
+[2025-10-27 14:55:50] [INFO] Cleaned up file: .terraform.lock.hcl
+[2025-10-27 14:55:50] [INFO] Cleaned up .terraform directory
+[2025-10-27 14:55:50] [INFO] === INFRASTRUCTURE DESTRUCTION SUMMARY ===
+[2025-10-27 14:55:50] [INFO] Destruction completed at: 10/27/2025 14:55:50
+[2025-10-27 14:55:50] [INFO] Log file: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_145321.log
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [SUCCESS] [SUCCESS] INFRASTRUCTURE SUCCESSFULLY DESTROYED
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [SUCCESS] Destroyed Resources:
+[2025-10-27 14:55:50] [SUCCESS]   [OK] ECR Repository: line_ods_test_ecr_godzooky_pg_tf
+[2025-10-27 14:55:50] [SUCCESS]   [OK] ECS Cluster: line_ods_tf
+[2025-10-27 14:55:50] [SUCCESS]   [OK] ECS Service: line_ods_test_svc_godzooky_pg_tf
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Load Balancer: Line-ODS-TEST-godzookytf
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Target Group: Line-ODS-TEST-TG-godzooky-tf
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Task Definitions: All revisions of line_ods_test_task_godzooky_pg_tf
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [INFO] Cleanup Actions:
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Local Docker images removed
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Terraform state files cleaned up
+[2025-10-27 14:55:50] [SUCCESS]   [OK] Terraform lock files removed
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [SUCCESS] Cost Impact: All billable resources have been destroyed
+[2025-10-27 14:55:50] [SUCCESS] Security: All network access has been terminated
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [INFO] Post-Destruction Verification:
+[2025-10-27 14:55:50] [INFO]   aws ecs describe-clusters --clusters line_ods_tf --region ap-southeast-1
+[2025-10-27 14:55:50] [INFO]   aws ecr describe-repositories --repository-names line_ods_test_ecr_godzooky_pg_tf --region ap-southeast-1
+[2025-10-27 14:55:50] [INFO]   aws elbv2 describe-load-balancers --names Line-ODS-TEST-godzookytf --region ap-southeast-1
+[2025-10-27 14:55:50] [INFO] 
+[2025-10-27 14:55:50] [SUCCESS] === INFRASTRUCTURE CLEANUP COMPLETED SUCCESSFULLY ===
+[2025-10-27 14:55:50] [SUCCESS] Infrastructure cleanup completed successfully

@@ -1,0 +1,56 @@
+﻿[2025-10-24 17:56:32] [SUCCESS] === AUTOMATED ECS DEPLOYMENT STARTED ===
+[2025-10-24 17:56:32] [INFO] Script Parameters:
+[2025-10-24 17:56:32] [INFO]   SkipConfirmation: True
+[2025-10-24 17:56:32] [INFO]   DryRun: False
+[2025-10-24 17:56:32] [INFO]   LogLevel: INFO
+[2025-10-24 17:56:32] [INFO]   Log File: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251024_175632.log
+[2025-10-24 17:56:32] [INFO] 
+[2025-10-24 17:56:32] [INFO] Checking prerequisites...
+[2025-10-24 17:56:37] [SUCCESS] AWS CLI found: aws-cli/2.15.28 Python/3.11.8 Windows/10 exe/AMD64 prompt/off
+[2025-10-24 17:56:38] [SUCCESS] Docker found: Docker version 27.0.3, build 7d4bcd8
+[2025-10-24 17:56:40] [SUCCESS] Terraform found: Terraform v1.9.7
+[2025-10-24 17:56:46] [SUCCESS] AWS Identity - Account: 276025912804, User: arn:aws:sts::276025912804:assumed-role/LINEODSADMIN_2/arvind.singh@hp.com
+[2025-10-24 17:56:46] [INFO] === PHASE 1: DEPLOYING TERRAFORM INFRASTRUCTURE ===
+[2025-10-24 17:56:46] [INFO] Setting Terraform variables from configuration...
+[2025-10-24 17:56:46] [SUCCESS] Terraform variables file created: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\terraform.auto.tfvars
+[2025-10-24 17:56:46] [INFO] Executing: Terraform initialization
+[2025-10-24 17:56:46] [INFO] Command: terraform init 
+[2025-10-24 17:56:47] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe init
+[2025-10-24 17:56:57] [SUCCESS] Terraform initialization completed successfully
+[2025-10-24 17:56:57] [INFO] Terraform output: [0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Reusing previous version of hashicorp/external from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+- Using previously-installed hashicorp/external v2.3.5
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+
+[2025-10-24 17:56:57] [INFO] Executing: Terraform validation
+[2025-10-24 17:56:57] [INFO] Command: terraform validate 
+[2025-10-24 17:56:57] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe validate
+[2025-10-24 17:57:12] [ERROR] Terraform validation failed with exit code: 1
+[2025-10-24 17:57:12] [ERROR] Terraform error output: [31mâ•·[0m[0m
+[31mâ”‚[0m [0m[1m[31mError: [0m[0m[1mReference to undeclared input variable[0m
+[31mâ”‚[0m [0m
+[31mâ”‚[0m [0m[0m  on ecs.tf line 283, in resource "aws_ecs_service" "line_ods_test_terraform_svc_godzooky_pg":
+[31mâ”‚[0m [0m 283:     container_port   = [4mvar.container_port[0m[0m
+[31mâ”‚[0m [0m
+[31mâ”‚[0m [0mAn input variable with the name "container_port" has not been declared.
+[31mâ”‚[0m [0mThis variable can be declared with a variable "container_port" {} block.
+[31mâ•µ[0m[0m
+
+[2025-10-24 17:57:12] [ERROR] === DEPLOYMENT FAILED ===
+[2025-10-24 17:57:12] [ERROR] Error: Terraform validation failed
+[2025-10-24 17:57:12] [ERROR] Stack Trace: at Deploy-TerraformInfrastructure, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 364
+at Main, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 933
+at <ScriptBlock>, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 968
+[2025-10-24 17:57:12] [ERROR] Check the log file for details: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251024_175632.log

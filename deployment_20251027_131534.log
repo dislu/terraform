@@ -1,0 +1,280 @@
+﻿[2025-10-27 13:15:34] [SUCCESS] === AUTOMATED ECS DEPLOYMENT STARTED ===
+[2025-10-27 13:15:34] [INFO] Script Parameters:
+[2025-10-27 13:15:34] [INFO]   SkipConfirmation: True
+[2025-10-27 13:15:34] [INFO]   DryRun: False
+[2025-10-27 13:15:34] [INFO]   SkipContainerMigration: False
+[2025-10-27 13:15:34] [INFO]   LogLevel: INFO
+[2025-10-27 13:15:34] [INFO]   Log File: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_131534.log
+[2025-10-27 13:15:34] [INFO] 
+[2025-10-27 13:15:34] [INFO] Checking prerequisites...
+[2025-10-27 13:15:38] [SUCCESS] AWS CLI found: aws-cli/2.15.28 Python/3.11.8 Windows/10 exe/AMD64 prompt/off
+[2025-10-27 13:15:39] [SUCCESS] Docker found: Docker version 27.0.3, build 7d4bcd8
+[2025-10-27 13:15:43] [SUCCESS] Terraform found: Terraform v1.9.7
+[2025-10-27 13:15:47] [SUCCESS] AWS Identity - Account: 276025912804, User: arn:aws:sts::276025912804:assumed-role/LINEODSADMIN_2/arvind.singh@hp.com
+[2025-10-27 13:15:47] [INFO] === PHASE 1: DEPLOYING TERRAFORM INFRASTRUCTURE ===
+[2025-10-27 13:15:47] [INFO] Setting Terraform variables from configuration...
+[2025-10-27 13:15:47] [SUCCESS] Terraform variables file created: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\terraform.auto.tfvars
+[2025-10-27 13:15:47] [INFO] Executing: Terraform initialization
+[2025-10-27 13:15:47] [INFO] Command: terraform init 
+[2025-10-27 13:15:47] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe init
+[2025-10-27 13:15:55] [SUCCESS] Terraform initialization completed successfully
+[2025-10-27 13:15:55] [INFO] Terraform output: [0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Reusing previous version of hashicorp/external from the dependency lock file
+- Using previously-installed hashicorp/external v2.3.5
+- Using previously-installed hashicorp/aws v5.100.0
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+
+[2025-10-27 13:15:55] [INFO] Executing: Terraform validation
+[2025-10-27 13:15:55] [INFO] Command: terraform validate 
+[2025-10-27 13:15:55] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe validate
+[2025-10-27 13:16:09] [SUCCESS] Terraform validation completed successfully
+[2025-10-27 13:16:09] [INFO] Terraform output: [32m[1mSuccess![0m The configuration is valid.
+[0m
+
+[2025-10-27 13:16:09] [INFO] Executing: Terraform planning
+[2025-10-27 13:16:10] [INFO] Command: terraform plan -out=terraform.tfplan
+[2025-10-27 13:16:10] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe plan -out=terraform.tfplan
+[2025-10-27 13:16:31] [SUCCESS] Terraform planning completed successfully
+[2025-10-27 13:16:31] [INFO] Terraform output: [0m[1mdata.external.lb_exists: Reading...[0m[0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mdata.aws_region.current: Reading...[0m[0m
+[0m[1mdata.aws_caller_identity.current: Reading...[0m[0m
+[0m[1maws_ecr_repository.line_ods_test_ecr_falcon: Refreshing state... [id=line_ods_test_ecr_godzooky_pg_tf][0m
+[0m[1maws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf][0m
+[0m[1maws_lb_target_group.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18][0m
+[0m[1mdata.aws_region.current: Read complete after 0s [id=ap-southeast-1][0m
+[0m[1mdata.aws_caller_identity.current: Read complete after 0s [id=276025912804][0m
+[0m[1maws_ecs_task_definition.main: Refreshing state... [id=line_ods_test_task_godzooky_pg_tf][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 0s [id=ap-southeast-1][0m
+[0m[1mdata.external.lb_exists: Read complete after 7s [id=-][0m
+[0m[1mdata.aws_lb.existing_details[0]: Reading...[0m[0m
+[0m[1maws_lb_listener.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/90780a60b3ede043][0m
+[0m[1mdata.aws_lb.existing_details[0]: Read complete after 0s [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:loadbalancer/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506][0m
+[0m[1maws_ecs_service.line_ods_test_terraform_svc_godzooky_pg: Refreshing state... [id=arn:aws:ecs:ap-southeast-1:276025912804:service/line_ods_tf/line_ods_test_svc_godzooky_pg_tf][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_ecr_repository.line_ods_test_ecr_falcon[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_ecr_repository" "line_ods_test_ecr_falcon" {
+        id                   = "line_ods_test_ecr_godzooky_pg_tf"
+        name                 = "line_ods_test_ecr_godzooky_pg_tf"
+      [33m~[0m[0m tags                 = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment" = "Test"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "line_ods_test_ecr_godzooky_pg_tf"
+            "Project"     = "Line_ODS_tf"
+        }
+      [33m~[0m[0m tags_all             = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (4 unchanged elements hidden)[0m[0m
+        }
+        [90m# (4 unchanged attributes hidden)[0m[0m
+
+        [90m# (2 unchanged blocks hidden)[0m[0m
+    }
+
+[1m  # aws_ecs_cluster.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_ecs_cluster" "main" {
+        id       = "arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf"
+        name     = "line_ods_tf"
+      [33m~[0m[0m tags     = {
+            "ClusterName" = "line_ods_tf"
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment" = "Test"
+            "LaunchType"  = "Fargate"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "line_ods_tf"
+            "Project"     = "Line_ODS_tf"
+        }
+      [33m~[0m[0m tags_all = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (6 unchanged elements hidden)[0m[0m
+        }
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # aws_ecs_service.line_ods_test_terraform_svc_godzooky_pg[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_ecs_service" "line_ods_test_terraform_svc_godzooky_pg" {
+        id                                 = "arn:aws:ecs:ap-southeast-1:276025912804:service/line_ods_tf/line_ods_test_svc_godzooky_pg_tf"
+        name                               = "line_ods_test_svc_godzooky_pg_tf"
+      [33m~[0m[0m tags                               = {
+            "Application" = "Godzooky"
+            "Database"    = "PostgreSQL"
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment" = "Test"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "line_ods_test_svc_godzooky_pg_tf"
+            "Port"        = "25005"
+            "Project"     = "Line_ODS_tf"
+            "ServiceName" = "line_ods_test_svc_godzooky_pg_tf"
+        }
+      [33m~[0m[0m tags_all                           = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (8 unchanged elements hidden)[0m[0m
+        }
+        [90m# (16 unchanged attributes hidden)[0m[0m
+
+        [90m# (4 unchanged blocks hidden)[0m[0m
+    }
+
+[1m  # aws_ecs_task_definition.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_ecs_task_definition" "main" {
+        id                       = "line_ods_test_task_godzooky_pg_tf"
+      [33m~[0m[0m tags                     = {
+            "ContainerName" = "line_ods_test_cnr_godzooky_pg_tf"
+          [33m~[0m[0m "DeployedAt"    = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment"   = "Test"
+            "ManagedBy"     = "Terraform"
+            "Project"       = "Line_ODS_tf"
+            "TaskFamily"    = "line_ods_test_task_godzooky_pg_tf"
+        }
+      [33m~[0m[0m tags_all                 = {
+          [33m~[0m[0m "DeployedAt"    = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (5 unchanged elements hidden)[0m[0m
+        }
+        [90m# (16 unchanged attributes hidden)[0m[0m
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # aws_lb_listener.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lb_listener" "main" {
+        id                       = "arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/90780a60b3ede043"
+      [33m~[0m[0m tags                     = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment" = "Test"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "Line-ODS-TEST-godzookytf-listener-80"
+            "Project"     = "Line_ODS_tf"
+        }
+      [33m~[0m[0m tags_all                 = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (4 unchanged elements hidden)[0m[0m
+        }
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # aws_lb_target_group.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lb_target_group" "main" {
+        id                                 = "arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18"
+        name                               = "Line-ODS-TEST-TG-godzooky-tf"
+      [33m~[0m[0m tags                               = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            "Environment" = "Test"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "Line-ODS-TEST-TG-godzooky-tf"
+            "Project"     = "Line_ODS_tf"
+        }
+      [33m~[0m[0m tags_all                           = {
+          [33m~[0m[0m "DeployedAt"  = "2025-10-24" [33m->[0m[0m "2025-10-27"
+            [90m# (4 unchanged elements hidden)[0m[0m
+        }
+        [90m# (16 unchanged attributes hidden)[0m[0m
+
+        [90m# (5 unchanged blocks hidden)[0m[0m
+    }
+
+[1mPlan:[0m 0 to add, 6 to change, 0 to destroy.
+[0m[90m
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€[0m
+
+Saved the plan to: terraform.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "terraform.tfplan"
+
+[2025-10-27 13:16:31] [INFO] Executing: Terraform infrastructure deployment
+[2025-10-27 13:16:31] [INFO] Command: terraform apply terraform.tfplan
+[2025-10-27 13:16:31] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe apply terraform.tfplan
+[2025-10-27 13:16:41] [SUCCESS] Terraform infrastructure deployment completed successfully
+[2025-10-27 13:16:41] [INFO] Terraform output: [0m[1maws_ecr_repository.line_ods_test_ecr_falcon: Modifying... [id=line_ods_test_ecr_godzooky_pg_tf][0m[0m
+[0m[1maws_ecs_cluster.main: Modifying... [id=arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf][0m[0m
+[0m[1maws_lb_target_group.main: Modifying... [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18][0m[0m
+[0m[1maws_ecs_task_definition.main: Modifying... [id=line_ods_test_task_godzooky_pg_tf][0m[0m
+[0m[1maws_ecs_cluster.main: Modifications complete after 0s [id=arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf][0m
+[0m[1maws_ecs_task_definition.main: Modifications complete after 0s [id=line_ods_test_task_godzooky_pg_tf][0m
+[0m[1maws_ecr_repository.line_ods_test_ecr_falcon: Modifications complete after 0s [id=line_ods_test_ecr_godzooky_pg_tf][0m
+[0m[1maws_lb_target_group.main: Modifications complete after 0s [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18][0m
+[0m[1maws_lb_listener.main: Modifying... [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/90780a60b3ede043][0m[0m
+[0m[1maws_lb_listener.main: Modifications complete after 0s [id=arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/90780a60b3ede043][0m
+[0m[1maws_ecs_service.line_ods_test_terraform_svc_godzooky_pg: Modifying... [id=arn:aws:ecs:ap-southeast-1:276025912804:service/line_ods_tf/line_ods_test_svc_godzooky_pg_tf][0m[0m
+[0m[1maws_ecs_service.line_ods_test_terraform_svc_godzooky_pg: Modifications complete after 0s [id=arn:aws:ecs:ap-southeast-1:276025912804:service/line_ods_tf/line_ods_test_svc_godzooky_pg_tf][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 6 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mavailability_zones = tolist([
+  "ap-southeast-1a",
+  "ap-southeast-1b",
+  "ap-southeast-1c",
+])
+container_image_uri = "276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest"
+current_aws_account_id = "276025912804"
+current_aws_region = "ap-southeast-1"
+ecr_registry_id = "276025912804"
+ecr_repository_arn = "arn:aws:ecr:ap-southeast-1:276025912804:repository/line_ods_test_ecr_godzooky_pg_tf"
+ecr_repository_name = "line_ods_test_ecr_godzooky_pg_tf"
+ecr_repository_url = "276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf"
+ecs_cluster_arn = "arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf"
+ecs_cluster_id = "arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf"
+ecs_cluster_name = "line_ods_tf"
+ecs_service_arn = "arn:aws:ecs:ap-southeast-1:276025912804:service/line_ods_tf/line_ods_test_svc_godzooky_pg_tf"
+ecs_service_cluster = "arn:aws:ecs:ap-southeast-1:276025912804:cluster/line_ods_tf"
+ecs_service_desired_count = 1
+ecs_service_launch_type = "FARGATE"
+ecs_service_name = "line_ods_test_svc_godzooky_pg_tf"
+ecs_service_platform_version = "1.4.0"
+listener_arn = "arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:listener/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506/90780a60b3ede043"
+listener_port = 80
+listener_protocol = "TCP"
+listener_rules = {}
+load_balancer_arn = "arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:loadbalancer/net/Line-ODS-TEST-godzookytf/a37f8b1d22843506"
+load_balancer_arn_suffix = "net/Line-ODS-TEST-godzookytf/a37f8b1d22843506"
+load_balancer_created = false
+load_balancer_dns_name = "Line-ODS-TEST-godzookytf-a37f8b1d22843506.elb.ap-southeast-1.amazonaws.com"
+load_balancer_vpc_id = "vpc-0b88dda600c223bdf"
+load_balancer_zone_id = "ZKVM4W9LS7TM"
+target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-1:276025912804:targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18"
+target_group_arn_suffix = "targetgroup/Line-ODS-TEST-TG-godzooky-tf/09e1798fb12f0c18"
+target_group_attachments = {}
+target_group_name = "Line-ODS-TEST-TG-godzooky-tf"
+task_definition_arn = "arn:aws:ecs:ap-southeast-1:276025912804:task-definition/line_ods_test_task_godzooky_pg_tf:1"
+task_definition_family = "line_ods_test_task_godzooky_pg_tf"
+task_definition_revision = 1
+
+[2025-10-27 13:16:41] [SUCCESS] Infrastructure deployment completed successfully
+[2025-10-27 13:16:41] [INFO] === PHASE 2: MIGRATING CONTAINER IMAGE ===
+[2025-10-27 13:16:41] [INFO] Source Image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 13:16:41] [INFO] Target Image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-27 13:16:41] [INFO] Authenticating to source ECR repository...
+[2025-10-27 13:16:41] [INFO] Getting ECR login token for account 276025912804 in region ap-southeast-1
+[2025-10-27 13:16:45] [SUCCESS] ECR login token retrieved successfully
+[2025-10-27 13:16:46] [ERROR] Error authenticating to source ECR: Source ECR authentication failed
+[2025-10-27 13:16:46] [ERROR] === DEPLOYMENT FAILED ===
+[2025-10-27 13:16:46] [ERROR] Error: Source ECR authentication failed
+[2025-10-27 13:16:46] [ERROR] Stack Trace: at Migrate-ContainerImage, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 420
+at Main, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 944
+at <ScriptBlock>, C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\Deploy-ECS-Automation.ps1: line 975
+at <ScriptBlock>, <No file>: line 1
+[2025-10-27 13:16:46] [ERROR] Check the log file for details: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_131534.log

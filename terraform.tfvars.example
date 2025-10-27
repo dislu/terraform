@@ -1,0 +1,132 @@
+# Example Terraform variables file
+# Copy this to terraform.tfvars and modify values as needed
+
+# General Configuration
+aws_region    = "ap-southeast-1"
+environment   = "test"
+project_name  = "Line_ODS"
+
+# Common tags for all resources
+common_tags = {
+  Custom1 = "Line_ODS"
+  Environment = "test"
+  Project = "Line_ODS"
+}
+
+# Network Configuration
+vpc_id = "vpc-0b88dda600c223bdf"
+subnets = [
+  "subnet-0e53e442df727cbfc",
+  "subnet-000f0efad1bf894c0",
+  "subnet-0a14418400b64187d"
+]
+security_groups = ["sg-0b8f188e90955d51f"]
+
+# ECR Configuration
+ecr_repository_name         = "line_ods_test_ecr_falcon"
+ecr_image_tag_mutability   = "MUTABLE"
+ecr_scan_on_push          = false
+ecr_encryption_type       = "AES256"
+
+# ECS Task Definition Configuration (Fargate)
+task_family           = "line-ods-test-task"
+task_role_arn        = "arn:aws:iam::276025912804:role/ecsTaskExecutionRole"
+execution_role_arn   = "arn:aws:iam::276025912804:role/ecsTaskExecutionRole"
+network_mode         = "awsvpc"  # Required for Fargate
+requires_compatibilities = ["FARGATE"]  # Use Fargate launch type
+task_cpu            = "512"
+task_memory         = "1024"
+
+# Container Configuration
+container_name      = "line_ods_test_cnr_terraform"  # Terraform naming convention
+container_image     = "276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_terraform:latest"
+container_cpu       = 256
+container_memory    = 512
+container_essential = true
+
+# Port Mappings
+port_mappings = [
+  {
+    containerPort     = 8080
+    hostPort         = 0
+    protocol         = "tcp"
+    name             = "http"
+    appProtocol      = "http"
+    containerPortRange = ""
+  }
+]
+
+# Environment Variables
+environment_variables = [
+  {
+    name  = "ENV"
+    value = "test"
+  },
+  {
+    name  = "LOG_LEVEL"
+    value = "INFO"
+  }
+]
+
+# Volumes
+volumes = []
+
+# Placement Constraints
+placement_constraints = []
+
+# Load Balancer Configuration
+load_balancer_name     = "Line-ODS-TEST-awsgodzooky"
+load_balancer_type     = "network"
+load_balancer_scheme   = "internal"
+ip_address_type        = "ipv4"
+enable_deletion_protection = false
+enable_cross_zone_load_balancing = false
+
+# Target Group Configuration
+target_group_name              = "line-ods-test-tg"
+target_group_port              = 8080
+target_group_protocol          = "TCP"
+target_type                    = "ip"
+target_group_ip_address_type   = "ipv4"
+
+# Health Check Configuration
+health_check_enabled             = true
+healthy_threshold_count          = 5
+unhealthy_threshold_count        = 2
+health_check_timeout_seconds     = 10
+health_check_interval_seconds    = 30
+health_check_port               = "traffic-port"
+health_check_protocol           = "TCP"
+
+# Listener Configuration
+listener_port     = 80
+listener_protocol = "TCP"
+
+# Additional Listeners (if needed)
+additional_listeners = {}
+
+# Optional Runtime Platform Configuration
+# runtime_platform = {
+#   cpu_architecture        = "X86_64"
+#   operating_system_family = "LINUX"
+# }
+
+# ECS Cluster Configuration
+ecs_cluster_name = "line_ods_terraform"
+cluster_settings = [
+  {
+    name  = "containerInsights"
+    value = "enabled"
+  }
+]
+
+# Optional Log Configuration
+# log_configuration = {
+#   log_driver = "awslogs"
+#   options = {
+#     "awslogs-group"         = "/ecs/line-ods-test"
+#     "awslogs-region"        = "ap-southeast-1"
+#     "awslogs-stream-prefix" = "ecs"
+#   }
+#   secret_options = []
+# }

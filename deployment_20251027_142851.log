@@ -1,0 +1,77 @@
+﻿[2025-10-27 14:28:51] [WARN] === INFRASTRUCTURE DESTRUCTION MODE ===
+[2025-10-27 14:28:51] [INFO] Script Parameters:
+[2025-10-27 14:28:51] [WARN]   Destroy: True
+[2025-10-27 14:28:51] [WARN]   ForceDestroy: False
+[2025-10-27 14:28:51] [INFO]   DryRun: False
+[2025-10-27 14:28:51] [INFO]   LogLevel: INFO
+[2025-10-27 14:28:51] [INFO]   Log File: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_142851.log
+[2025-10-27 14:28:51] [INFO] 
+[2025-10-27 14:28:51] [WARN] === INFRASTRUCTURE CLEANUP PROCESS STARTED ===
+[2025-10-27 14:28:51] [INFO] Checking prerequisites...
+[2025-10-27 14:28:54] [SUCCESS] AWS CLI found: aws-cli/2.15.28 Python/3.11.8 Windows/10 exe/AMD64 prompt/off
+[2025-10-27 14:28:54] [SUCCESS] Docker found: Docker version 27.0.3, build 7d4bcd8
+[2025-10-27 14:28:55] [SUCCESS] Terraform found: Terraform v1.9.7
+[2025-10-27 14:28:59] [SUCCESS] AWS Identity - Account: , User: 
+[2025-10-27 14:28:59] [WARN] === CLEANING UP CONTAINER IMAGES ===
+[2025-10-27 14:28:59] [INFO] Removing local Docker images...
+[2025-10-27 14:28:59] [INFO] Checking if Docker image exists: .dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg_tf:latest
+[2025-10-27 14:28:59] [WARN] Error checking image: Error response from daemon: invalid reference format
+[2025-10-27 14:28:59] [INFO] Checking if Docker image exists: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 14:29:00] [SUCCESS] Image exists locally: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 14:29:01] [SUCCESS] Removed local image: 276025912804.dkr.ecr.ap-southeast-1.amazonaws.com/line_ods_test_ecr_godzooky_pg:latest
+[2025-10-27 14:29:02] [SUCCESS] Container image cleanup completed
+[2025-10-27 14:29:02] [WARN] === DESTROYING TERRAFORM INFRASTRUCTURE ===
+[2025-10-27 14:29:02] [INFO] Setting Terraform variables from configuration...
+[2025-10-27 14:29:02] [SUCCESS] Terraform variables file created: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\terraform.auto.tfvars
+[2025-10-27 14:29:02] [INFO] Executing: Terraform destroy planning
+[2025-10-27 14:29:02] [INFO] Command: terraform plan -destroy -out=destroy.tfplan
+[2025-10-27 14:29:02] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe plan -destroy -out=destroy.tfplan
+[2025-10-27 14:29:23] [ERROR] Terraform destroy planning failed with exit code: 1
+[2025-10-27 14:29:23] [ERROR] Terraform error output: [0m[1mdata.external.lb_exists: Reading...[0m[0m
+[0m[1mdata.external.lb_exists: Read complete after 6s [id=-][0m
+[31mâ•·[0m[0m
+[31mâ”‚[0m [0m[1m[31mError: [0m[0m[1mRetrieving AWS account details: validating provider credentials: retrieving caller identity from STS: operation error STS: GetCallerIdentity, https response error StatusCode: 403, RequestID: b2db825c-80a8-4f91-b210-cf8c7fc4cc88, api error ExpiredToken: The security token included in the request is expired[0m
+[31mâ”‚[0m [0m
+[31mâ”‚[0m [0m[0m  with provider["registry.terraform.io/hashicorp/aws"],
+[31mâ”‚[0m [0m  on main.tf line 12, in provider "aws":
+[31mâ”‚[0m [0m  12: provider "aws" [4m{[0m[0m
+[31mâ”‚[0m [0m
+[31mâ•µ[0m[0m
+
+[2025-10-27 14:29:23] [WARN] Warning: Terraform destroy planning failed, continuing with direct destroy
+[2025-10-27 14:30:29] [WARN] Plan-based destroy failed, trying direct destroy...
+[2025-10-27 14:30:29] [INFO] Executing: Terraform infrastructure destruction (direct)
+[2025-10-27 14:30:29] [INFO] Command: terraform destroy -auto-approve
+[2025-10-27 14:30:29] [INFO] Full command: c:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\terraform.exe destroy -auto-approve
+[2025-10-27 14:30:49] [ERROR] Terraform infrastructure destruction (direct) failed with exit code: 1
+[2025-10-27 14:30:49] [ERROR] Terraform error output: [0m[1mdata.external.lb_exists: Reading...[0m[0m
+[0m[1mdata.external.lb_exists: Read complete after 5s [id=-][0m
+[31mâ•·[0m[0m
+[31mâ”‚[0m [0m[1m[31mError: [0m[0m[1mRetrieving AWS account details: validating provider credentials: retrieving caller identity from STS: operation error STS: GetCallerIdentity, https response error StatusCode: 403, RequestID: 218329cc-167f-464c-8075-ffaf7e1a51a2, api error ExpiredToken: The security token included in the request is expired[0m
+[31mâ”‚[0m [0m
+[31mâ”‚[0m [0m[0m  with provider["registry.terraform.io/hashicorp/aws"],
+[31mâ”‚[0m [0m  on main.tf line 12, in provider "aws":
+[31mâ”‚[0m [0m  12: provider "aws" [4m{[0m[0m
+[31mâ”‚[0m [0m
+[31mâ•µ[0m[0m
+
+[2025-10-27 14:30:49] [ERROR] Infrastructure destruction failed
+[2025-10-27 14:30:49] [INFO] === INFRASTRUCTURE DESTRUCTION SUMMARY ===
+[2025-10-27 14:30:49] [INFO] Destruction completed at: 10/27/2025 14:30:49
+[2025-10-27 14:30:49] [INFO] Log file: C:\Users\SiAr189\Downloads\terraform_1.9.7_windows_386\CloudFormation_Template\terraform\deployment_20251027_142851.log
+[2025-10-27 14:30:49] [INFO] 
+[2025-10-27 14:30:49] [ERROR] [FAILED] INFRASTRUCTURE DESTRUCTION FAILED
+[2025-10-27 14:30:49] [INFO] 
+[2025-10-27 14:30:49] [WARN] Manual cleanup may be required:
+[2025-10-27 14:30:49] [WARN]   [CHECK] Check AWS Console for remaining resources
+[2025-10-27 14:30:49] [WARN]   [CHECK] Verify ECR repository is empty before deletion
+[2025-10-27 14:30:49] [WARN]   [CHECK] Check for ECS services preventing cluster deletion
+[2025-10-27 14:30:49] [WARN]   [CHECK] Verify load balancer is not in use
+[2025-10-27 14:30:49] [INFO] 
+[2025-10-27 14:30:49] [INFO] Post-Destruction Verification:
+[2025-10-27 14:30:49] [INFO]   aws ecs describe-clusters --clusters line_ods_tf --region ap-southeast-1
+[2025-10-27 14:30:49] [INFO]   aws ecr describe-repositories --repository-names line_ods_test_ecr_godzooky_pg_tf --region ap-southeast-1
+[2025-10-27 14:30:49] [INFO]   aws elbv2 describe-load-balancers --names Line-ODS-TEST-godzookytf --region ap-southeast-1
+[2025-10-27 14:30:49] [INFO] 
+[2025-10-27 14:30:49] [ERROR] === INFRASTRUCTURE CLEANUP COMPLETED WITH ERRORS ===
+[2025-10-27 14:30:49] [ERROR] Infrastructure cleanup failed
